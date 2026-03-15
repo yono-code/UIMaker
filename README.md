@@ -157,3 +157,10 @@ schema = yaml.safe_load((root / "skills/segment-ui/schema.yaml").read_text(encod
 validate(doc, schema)
 print("ok")
 ```
+
+## Public repository defaults
+
+- License: MIT (`LICENSE`)
+- Contribution guide: `CONTRIBUTING.md`
+- Security policy: `SECURITY.md`
+- Code of conduct: `CODE_OF_CONDUCT.md`

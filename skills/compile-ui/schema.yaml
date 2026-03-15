@@ -1,0 +1,251 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: "compile-ui output schema"
+type: object
+additionalProperties: false
+required:
+  - frontend_code
+properties:
+  frontend_code:
+    type: object
+    additionalProperties: false
+    required:
+      - target_bundles
+      - files
+      - provenance_map
+      - compliance_report
+    properties:
+      target_bundles:
+        type: array
+        minItems: 2
+        uniqueItems: true
+        items:
+          type: string
+          enum:
+            - react-tailwind
+            - html-css
+      files:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required:
+            - path
+            - content
+          properties:
+            path:
+              type: string
+              minLength: 1
+            content:
+              type: string
+      provenance_map:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required:
+            - region_id
+            - node_id
+            - node_kind
+            - layer
+            - selectors
+            - bbox
+          properties:
+            region_id:
+              type: string
+              minLength: 1
+            node_id:
+              type: string
+              minLength: 1
+            node_kind:
+              type: string
+              enum:
+                - element
+                - text
+                - ornament
+                - interactive
+            layer:
+              type: string
+              enum:
+                - base
+                - surface
+                - ornament_under
+                - content
+                - ornament_over
+                - effects
+            selectors:
+              type: array
+              minItems: 1
+              items:
+                type: string
+                minLength: 1
+            bbox:
+              type: array
+              minItems: 4
+              maxItems: 4
+              items:
+                type: number
+      compliance_report:
+        type: object
+        additionalProperties: false
+        required:
+          - total_ir_nodes
+          - mapped_ir_nodes
+          - unmapped_ir_nodes
+          - text_node_coverage_ratio
+          - provided_asset_reuse_ratio
+          - icon_crop_reuse_ratio
+          - image_usage
+          - icon_crop_exceptions
+          - hard_constraint_checks
+          - non_icon_source_reuse_detected
+          - icon_crop_exception_limit_passed
+          - disallowed_patterns_detected
+        properties:
+          total_ir_nodes:
+            type: integer
+            minimum: 1
+          mapped_ir_nodes:
+            type: integer
+            minimum: 0
+          unmapped_ir_nodes:
+            type: array
+            items:
+              type: string
+              minLength: 1
+          text_node_coverage_ratio:
+            type: number
+            minimum: 0
+            maximum: 1
+          provided_asset_reuse_ratio:
+            type: number
+            minimum: 0
+            maximum: 1
+          icon_crop_reuse_ratio:
+            type: number
+            minimum: 0
+            maximum: 1
+          image_usage:
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              required:
+                - file_path
+                - selector
+                - usage_kind
+                - asset_ref
+                - asset_origin
+                - usage_scope
+                - area_ratio
+                - allowed
+                - reason
+              properties:
+                file_path:
+                  type: string
+                  minLength: 1
+                selector:
+                  type: string
+                  minLength: 1
+                usage_kind:
+                  type: string
+                  enum:
+                    - img_tag
+                    - background_image
+                    - mask_image
+                    - border_image
+                asset_ref:
+                  type: string
+                  minLength: 1
+                asset_origin:
+                  type: string
+                  enum:
+                    - provided_source
+                    - generated
+                    - external
+                usage_scope:
+                  type: string
+                  enum:
+                    - icon_crop_exception
+                    - content_photo
+                    - logo
+                    - forbidden_surface
+                    - forbidden_section_crop
+                area_ratio:
+                  type: number
+                  minimum: 0
+                  maximum: 1
+                allowed:
+                  type: boolean
+                reason:
+                  type: string
+                  minLength: 1
+          icon_crop_exceptions:
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              required:
+                - asset_ref
+                - selector
+                - reason
+                - area_ratio
+                - hard_to_recreate
+              properties:
+                asset_ref:
+                  type: string
+                  minLength: 1
+                selector:
+                  type: string
+                  minLength: 1
+                reason:
+                  type: string
+                  minLength: 1
+                area_ratio:
+                  type: number
+                  minimum: 0
+                  maximum: 1
+                hard_to_recreate:
+                  type: boolean
+          hard_constraint_checks:
+            type: object
+            additionalProperties: false
+            required:
+              - screenshot_stitching_detected
+              - full_surface_bitmap_detected
+              - decorative_flattening_detected
+              - direct_source_reuse_detected
+              - icon_crop_only_exceptions
+              - layer_order_preserved
+            properties:
+              screenshot_stitching_detected:
+                type: boolean
+              full_surface_bitmap_detected:
+                type: boolean
+              decorative_flattening_detected:
+                type: boolean
+              direct_source_reuse_detected:
+                type: boolean
+              icon_crop_only_exceptions:
+                type: boolean
+              layer_order_preserved:
+                type: boolean
+          non_icon_source_reuse_detected:
+            type: boolean
+          icon_crop_exception_limit_passed:
+            type: boolean
+          disallowed_patterns_detected:
+            type: array
+            items:
+              type: string
+              enum:
+                - screenshot_stitching
+                - full_surface_bitmap
+                - decorative_flattening
+                - direct_source_reuse
+                - non_icon_source_reuse
+                - icon_exception_overuse
+                - unmapped_nodes
+                - text_coverage_gap
+                - layer_order_breakage

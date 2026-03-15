@@ -1,0 +1,162 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: "observe-ui output schema"
+type: object
+additionalProperties: false
+required:
+  - signals
+properties:
+  signals:
+    type: object
+    additionalProperties: false
+    required:
+      - screenshot
+      - segments
+      - dom_nodes
+      - a11y_roles
+      - tokens
+      - assets
+      - components
+    properties:
+      screenshot:
+        type: string
+        minLength: 1
+      segments:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required:
+            - id
+            - bounding_box
+            - estimated_role
+            - crop_ref
+          properties:
+            id:
+              type: string
+              minLength: 1
+            bounding_box:
+              type: array
+              minItems: 4
+              maxItems: 4
+              items:
+                type: number
+            estimated_role:
+              type: string
+              enum:
+                - navigation
+                - hero
+                - content
+                - cta
+                - decorative
+                - divider
+                - group_container
+            crop_ref:
+              type: string
+              minLength: 1
+      dom_nodes:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required:
+            - node_id
+            - tag
+            - bbox
+          properties:
+            node_id:
+              type: string
+              minLength: 1
+            tag:
+              type: string
+              minLength: 1
+            bbox:
+              type: array
+              minItems: 4
+              maxItems: 4
+              items:
+                type: number
+      a11y_roles:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required:
+            - node_id
+            - role
+          properties:
+            node_id:
+              type: string
+              minLength: 1
+            role:
+              type: string
+              minLength: 1
+      tokens:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required:
+            - type
+            - name
+            - value
+          properties:
+            type:
+              type: string
+              minLength: 1
+            name:
+              type: string
+              minLength: 1
+            value:
+              oneOf:
+                - type: string
+                  minLength: 1
+                - type: number
+                - type: boolean
+      assets:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required:
+            - id
+            - kind
+            - ref
+          properties:
+            id:
+              type: string
+              minLength: 1
+            kind:
+              type: string
+              minLength: 1
+            ref:
+              type: string
+              minLength: 1
+      components:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required:
+            - id
+            - name
+            - source
+          properties:
+            id:
+              type: string
+              minLength: 1
+            name:
+              type: string
+              minLength: 1
+            source:
+              type: string
+              enum:
+                - dom
+                - catalog
+                - screenshot
+                - mixed

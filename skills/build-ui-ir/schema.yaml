@@ -1,0 +1,330 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: "build-ui-ir output schema"
+type: object
+additionalProperties: false
+required:
+  - ui_ir
+properties:
+  ui_ir:
+    type: object
+    additionalProperties: false
+    required:
+      - structure
+      - style
+      - ornament_graph
+      - layer_graph
+      - behavior
+    properties:
+      structure:
+        type: object
+        additionalProperties: false
+        required:
+          - nodes
+          - parent_relationships
+          - bounding_boxes
+        properties:
+          nodes:
+            type: array
+            minItems: 1
+            items:
+              type: object
+              additionalProperties: false
+              required:
+                - id
+                - region_id
+                - node_type
+              properties:
+                id:
+                  type: string
+                  minLength: 1
+                region_id:
+                  type: string
+                  minLength: 1
+                node_type:
+                  type: string
+                  minLength: 1
+          parent_relationships:
+            type: array
+            minItems: 1
+            items:
+              type: object
+              additionalProperties: false
+              required:
+                - child_id
+                - parent_id
+              properties:
+                child_id:
+                  type: string
+                  minLength: 1
+                parent_id:
+                  type: string
+                  minLength: 1
+          bounding_boxes:
+            type: array
+            minItems: 1
+            items:
+              type: object
+              additionalProperties: false
+              required:
+                - node_id
+                - bbox
+              properties:
+                node_id:
+                  type: string
+                  minLength: 1
+                bbox:
+                  type: array
+                  minItems: 4
+                  maxItems: 4
+                  items:
+                    type: number
+      style:
+        type: object
+        additionalProperties: false
+        required:
+          - colors
+          - typography
+          - spacing
+          - borders
+          - shadows
+        properties:
+          colors:
+            type: array
+            minItems: 1
+            items:
+              type: object
+              additionalProperties: false
+              required:
+                - name
+                - value
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+                value:
+                  type: string
+                  minLength: 1
+          typography:
+            type: array
+            minItems: 1
+            items:
+              type: object
+              additionalProperties: false
+              required:
+                - token
+                - font_family
+                - font_weight
+                - font_size
+                - line_height
+                - letter_spacing
+              properties:
+                token:
+                  type: string
+                  minLength: 1
+                font_family:
+                  type: string
+                  minLength: 1
+                font_weight:
+                  type: string
+                  minLength: 1
+                font_size:
+                  type: string
+                  minLength: 1
+                line_height:
+                  type: string
+                  minLength: 1
+                letter_spacing:
+                  type: string
+                  minLength: 1
+          spacing:
+            type: array
+            minItems: 1
+            items:
+              type: object
+              additionalProperties: false
+              required:
+                - token
+                - value
+              properties:
+                token:
+                  type: string
+                  minLength: 1
+                value:
+                  type: string
+                  minLength: 1
+          borders:
+            type: array
+            minItems: 1
+            items:
+              type: object
+              additionalProperties: false
+              required:
+                - token
+                - value
+              properties:
+                token:
+                  type: string
+                  minLength: 1
+                value:
+                  type: string
+                  minLength: 1
+          shadows:
+            type: array
+            minItems: 1
+            items:
+              type: object
+              additionalProperties: false
+              required:
+                - token
+                - value
+              properties:
+                token:
+                  type: string
+                  minLength: 1
+                value:
+                  type: string
+                  minLength: 1
+      ornament_graph:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required:
+            - motif
+            - semantic_role
+            - density
+            - symmetry
+            - hierarchy_weight
+          properties:
+            motif:
+              type: string
+              minLength: 1
+            semantic_role:
+              type: string
+              minLength: 1
+            density:
+              type: string
+              minLength: 1
+            symmetry:
+              type: string
+              minLength: 1
+            hierarchy_weight:
+              type: string
+              minLength: 1
+      layer_graph:
+        type: object
+        additionalProperties: false
+        required:
+          - base
+          - surface
+          - ornament_under
+          - content
+          - ornament_over
+          - effects
+        properties:
+          base:
+            type: array
+            items:
+              type: string
+          surface:
+            type: array
+            items:
+              type: string
+          ornament_under:
+            type: array
+            items:
+              type: string
+          content:
+            type: array
+            items:
+              type: string
+          ornament_over:
+            type: array
+            items:
+              type: string
+          effects:
+            type: array
+            items:
+              type: string
+      behavior:
+        type: object
+        additionalProperties: false
+        required:
+          - hover
+          - active
+          - disabled
+          - focus
+        properties:
+          hover:
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              required:
+                - node_id
+                - value
+              properties:
+                node_id:
+                  type: string
+                  minLength: 1
+                value:
+                  oneOf:
+                    - type: string
+                    - type: boolean
+                    - type: number
+                    - type: object
+          active:
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              required:
+                - node_id
+                - value
+              properties:
+                node_id:
+                  type: string
+                  minLength: 1
+                value:
+                  oneOf:
+                    - type: string
+                    - type: boolean
+                    - type: number
+                    - type: object
+          disabled:
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              required:
+                - node_id
+                - value
+              properties:
+                node_id:
+                  type: string
+                  minLength: 1
+                value:
+                  oneOf:
+                    - type: string
+                    - type: boolean
+                    - type: number
+                    - type: object
+          focus:
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              required:
+                - node_id
+                - value
+              properties:
+                node_id:
+                  type: string
+                  minLength: 1
+                value:
+                  oneOf:
+                    - type: string
+                    - type: boolean
+                    - type: number
+                    - type: object

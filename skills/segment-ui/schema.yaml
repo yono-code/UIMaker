@@ -1,0 +1,38 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: "segment-ui output schema"
+type: object
+additionalProperties: false
+required:
+  - segments
+properties:
+  segments:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - bounding_box
+        - estimated_role
+      properties:
+        id:
+          type: string
+          minLength: 1
+        bounding_box:
+          type: array
+          minItems: 4
+          maxItems: 4
+          items:
+            type: number
+          description: "[x, y, width, height] in screenshot pixel space"
+        estimated_role:
+          type: string
+          enum:
+            - navigation
+            - hero
+            - content
+            - cta
+            - decorative
+            - divider
+            - group_container

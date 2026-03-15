@@ -1,0 +1,36 @@
+structure:
+  nodes:
+    - id: string
+      type: string
+      parent: string|null
+      bbox: [number, number, number, number]
+      region_id: string
+
+style:
+  colors:
+    - name: string
+      value: string
+  typography:
+    - token: string
+      font_family: string
+      font_weight: string
+      font_size: string
+      line_height: string
+      letter_spacing: string
+  spacing:
+    - token: string
+      value: string
+  borders:
+    - token: string
+      value: string
+  shadows:
+    - token: string
+      value: string
+
+behavior:
+  states:
+    - node_id: string
+      hover: object
+      active: object
+      disabled: object
+      focus: object

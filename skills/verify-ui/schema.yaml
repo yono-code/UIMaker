@@ -1,0 +1,189 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: "verify-ui output schema"
+type: object
+additionalProperties: false
+required:
+  - visual_diff
+  - structural_diff
+  - structural_metrics
+  - gate_decision
+properties:
+  visual_diff:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required:
+        - category
+        - location
+        - severity
+        - description
+      properties:
+        category:
+          type: string
+          enum:
+            - missing_element
+            - extra_element
+            - layout_shift
+            - spacing_drift
+            - color_mismatch
+            - ornament_flattening
+            - motif_drift
+            - hierarchy_weakened
+            - texture_sanitized
+            - symbolic_loss
+            - layer_collapse
+            - bitmap_stitching
+            - direct_source_reuse
+        location:
+          oneOf:
+            - type: string
+              minLength: 1
+            - type: array
+              minItems: 4
+              maxItems: 4
+              items:
+                type: number
+        severity:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - critical
+        description:
+          type: string
+          minLength: 1
+  structural_diff:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required:
+        - category
+        - location
+        - severity
+        - description
+        - evidence
+      properties:
+        category:
+          type: string
+          enum:
+            - semantic_role_loss
+            - text_unreconstructed
+            - interaction_missing
+            - provenance_gap
+            - layer_order_breakage
+            - element_count_gap
+            - bitmap_stitching
+            - forbidden_source_reuse
+            - icon_exception_overuse
+        location:
+          oneOf:
+            - type: string
+              minLength: 1
+            - type: array
+              minItems: 4
+              maxItems: 4
+              items:
+                type: number
+        severity:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - critical
+        description:
+          type: string
+          minLength: 1
+        evidence:
+          type: string
+          minLength: 1
+  structural_metrics:
+    type: object
+    additionalProperties: false
+    required:
+      - source_text_blocks
+      - rendered_text_blocks
+      - source_element_estimate
+      - rendered_element_count
+      - text_coverage_ratio
+      - bitmap_surface_ratio
+      - unmapped_ir_node_count
+      - provided_asset_reuse_ratio
+      - icon_crop_reuse_ratio
+      - non_icon_source_reuse_detected
+      - icon_crop_exception_count
+    properties:
+      source_text_blocks:
+        type: integer
+        minimum: 0
+      rendered_text_blocks:
+        type: integer
+        minimum: 0
+      source_element_estimate:
+        type: integer
+        minimum: 0
+      rendered_element_count:
+        type: integer
+        minimum: 0
+      text_coverage_ratio:
+        type: number
+        minimum: 0
+        maximum: 1
+      bitmap_surface_ratio:
+        type: number
+        minimum: 0
+        maximum: 1
+      unmapped_ir_node_count:
+        type: integer
+        minimum: 0
+      provided_asset_reuse_ratio:
+        type: number
+        minimum: 0
+        maximum: 1
+      icon_crop_reuse_ratio:
+        type: number
+        minimum: 0
+        maximum: 1
+      non_icon_source_reuse_detected:
+        type: boolean
+      icon_crop_exception_count:
+        type: integer
+        minimum: 0
+  gate_decision:
+    type: object
+    additionalProperties: false
+    required:
+      - status
+      - requires_patch
+      - fail_reasons
+      - blocked_by
+    properties:
+      status:
+        type: string
+        enum:
+          - pass
+          - fail
+      requires_patch:
+        type: boolean
+      fail_reasons:
+        type: array
+        items:
+          type: string
+          minLength: 1
+      blocked_by:
+        type: array
+        items:
+          type: string
+          enum:
+            - screenshot_stitching
+            - full_surface_bitmap
+            - decorative_flattening
+            - direct_source_reuse
+            - non_icon_source_reuse
+            - icon_exception_overuse
+            - unmapped_nodes
+            - text_coverage_gap
+            - layer_order_breakage

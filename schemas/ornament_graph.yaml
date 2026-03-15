@@ -1,0 +1,9 @@
+ornaments:
+  - id: string
+    motif: string
+    semantic_role: string
+    affects: string
+    hierarchy_weight: string
+    density: string
+    symmetry: string
+    must_preserve: boolean

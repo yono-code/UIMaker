@@ -1,0 +1,43 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: "scaffold-ui output schema"
+type: object
+additionalProperties: false
+required:
+  - regions
+properties:
+  regions:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - role
+        - is_interactive
+        - is_repeatable
+        - is_ornamental
+        - hierarchy_level
+      properties:
+        id:
+          type: string
+          minLength: 1
+        role:
+          type: string
+          enum:
+            - navigation
+            - hero
+            - content
+            - cta
+            - decorative
+            - group_container
+            - divider
+        is_interactive:
+          type: boolean
+        is_repeatable:
+          type: boolean
+        is_ornamental:
+          type: boolean
+        hierarchy_level:
+          type: integer
+          minimum: 0

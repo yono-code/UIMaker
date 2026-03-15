@@ -1,0 +1,7 @@
+layers:
+  - name: background
+  - name: surface
+  - name: ornament_under
+  - name: content
+  - name: ornament_over
+  - name: effects
